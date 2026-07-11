@@ -1,0 +1,12 @@
+CREATE DATABASE smart_shelf;
+USE smart_shelf;
+CREATE TABLE products (    product_id INT AUTO_INCREMENT PRIMARY KEY,    product_name VARCHAR(100) NOT NULL,    category VARCHAR(50),    rfid_tag VARCHAR(50) UNIQUE,    price DECIMAL(10,2),    quantity INT,    manufacture_date DATE,    expiry_date DATE,    status VARCHAR(30));
+CREATE TABLE pricing (    pricing_id INT AUTO_INCREMENT PRIMARY KEY,    product_id INT,    original_price DECIMAL(10,2),    discounted_price DECIMAL(10,2),    discount_percent INT,    updated_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,    FOREIGN KEY (product_id) REFERENCES products(product_id));
+CREATE TABLE users (    user_id INT AUTO_INCREMENT PRIMARY KEY,    username VARCHAR(50),    password VARCHAR(100),    role VARCHAR(30));
+INSERT INTO products (product_name, category, rfid_tag, price, quantity, manufacture_date, expiry_date, status)VALUES('Milk', 'Dairy', 'RFID001', 30.00, 20, '2026-04-01', '2026-04-18', 'Safe'),('Bread', 'Bakery', 'RFID002', 25.00, 15, '2026-04-10', '2026-04-16', 'Near Expiry'),('Juice', 'Beverage', 'RFID003', 45.00, 10, '2026-04-05', '2026-04-25', 'Safe'),('Biscuits', 'Snacks', 'RFID004', 20.00, 30, '2026-03-28', '2026-05-01', 'Safe');
+INSERT INTO pricing (product_id, original_price, discounted_price, discount_percent)VALUES(2, 25.00, 20.00, 20),(1, 30.00, 27.00, 10);
+SELECT * FROM products;
+SELECT product_name, expiry_date, status FROM products WHERE expiry_date <= CURDATE() + INTERVAL 5 DAY;
+SELECT p.product_name, pr.original_price, pr.discounted_price FROM products p JOIN pricing pr ON p.product_id = pr.product_id;
+UPDATE products SET status = 'Expired' WHERE product_id = 2;
+DELETE FROM products WHERE product_id = 4;
